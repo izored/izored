@@ -1,7 +1,7 @@
 // Framer Code Component — paste into Framer's "Code" component editor
 // Fetches CHANGELOG.json from raw GitHub and renders entries.
 // Made by Izored — https://dev.izo.red
-// v1.7.1
+// v1.7.2
 
 import { addPropertyControls, ControlType } from "framer"
 import { useEffect, useState } from "react"
@@ -230,6 +230,10 @@ export default function ChangelogFeed({
     const [entries, setEntries] = useState<Entry[]>([])
     const [error, setError] = useState(false)
     const [loaded, setLoaded] = useState(false)
+    // How many entries are drawn. Starts at Max entries, and each click on
+    // Show older releases adds that many again. All entries are already
+    // loaded; this only limits how many are drawn at once.
+    const [shown, setShown] = useState(maxEntries)
 
     useEffect(() => {
         let alive = true
@@ -261,7 +265,8 @@ export default function ChangelogFeed({
     const filtered = entries
         .filter((e) => !filterType || e.type === filterType)
         .filter((e) => !filterProject || e.project === filterProject)
-        .slice(0, maxEntries)
+    const visible = filtered.slice(0, shown)
+    const remaining = filtered.length - visible.length
 
     if (error) {
         return (
@@ -280,7 +285,8 @@ export default function ChangelogFeed({
     }
 
     return (
-        <div style={{ position: "relative", fontFamily: font, width: "100%" }}>
+        <div style={{ fontFamily: font, width: "100%" }}>
+        <div style={{ position: "relative", width: "100%" }}>
             {/* Timeline line */}
             <div
                 style={{
@@ -294,7 +300,7 @@ export default function ChangelogFeed({
                 }}
             />
 
-            {filtered.map((entry, idx) => {
+            {visible.map((entry, idx) => {
                 const tc = TYPE_CONFIG[entry.type] ?? DEFAULT_TYPE
                 const icon = entry.emoji || tc.emoji
 
@@ -305,7 +311,7 @@ export default function ChangelogFeed({
                             display: "flex",
                             gap: 16,
                             alignItems: "flex-start",
-                            marginBottom: idx < filtered.length - 1 ? gap : 0,
+                            marginBottom: idx < visible.length - 1 ? gap : 0,
                         }}
                     >
                         {/* Dot */}
@@ -489,6 +495,28 @@ export default function ChangelogFeed({
                 )
             })}
         </div>
+            {remaining > 0 && (
+                <button
+                    type="button"
+                    onClick={() => setShown((n) => n + Math.max(1, maxEntries))}
+                    style={{
+                        marginTop: gap,
+                        marginLeft: 36,
+                        background: cardBackground,
+                        border: "none",
+                        borderRadius: 999,
+                        padding: "10px 18px",
+                        cursor: "pointer",
+                        fontFamily: "inherit",
+                        fontSize: 13,
+                        fontWeight: 600,
+                        color: textColor,
+                    }}
+                >
+                    Show older releases ({remaining} more)
+                </button>
+            )}
+        </div>
     )
 }
 
@@ -508,6 +536,7 @@ addPropertyControls(ChangelogFeed, {
     maxEntries: {
         type: ControlType.Number,
         title: "Max entries",
+        description: "Entries shown first. Show older releases adds this many each click.",
         defaultValue: 10,
         min: 1,
         max: 50,
