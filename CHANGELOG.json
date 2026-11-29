@@ -1,6 +1,21 @@
 {
   "changelog": [
     {
+      "id": "057",
+      "date": "2026-11-26",
+      "version": "v0.2.0",
+      "emoji": "🚀",
+      "title": "Piano Practice v0.2.0",
+      "description": "## Added\n\n  • `Play-along mode` — the music runs in time at your tempo after a one-bar count-in, and every note is judged on time, early, late or missed; stray keys count as wrong. Falling notes turn green when you hit them, labels show how early or late you were, and each pass ends with a summary that tells you if you tend to rush or drag.\n  • `Per-bar stats` — every bar you finish is saved per piece and per hand. A colour strip shows where the mistakes are (brighter means more), and Practise next suggests the weakest bars as a loop. Click a bar to loop it, drag to loop several.\n  • `Listen` — press H (or Space in wait mode) to hear this phrase, the loop range or the whole piece, then carry on exactly where you were. Hear before each pass plays it first on every loop (call and response).\n  • `Sound output` — the computer speakers, or your digital piano over MIDI so it plays with its own sound. Other hand plays accompanies you while you practise one hand. Metronome with accented downbeats.\n  • `Record and export` — record what you play (pedals included), play the take back on the piano, save it as a `.mid` file; save any bar range as a `.mid` file for Studio Pro, MuseScore or the piano.\n  • `Sheet music` — notation drawn from the piece for any MIDI file, with the current bar highlighted and the notes to play coloured by hand. A PDF button opens the original sheet at the right page when one sits next to the piece.\n  • `Public-domain demo pieces` — Ode to Joy (Beethoven) and a five-finger warm-up.\n  • In-app Guide and What's new, a user guide in `docs/GUIDE.md`, and a hosted version on GitHub Pages.\n  • Links that open the app on a piece, bars, hands, mode and tempo, to share a practice setup (for example `?piece=demo-ode-to-joy&from=9&to=12&hands=RL`).\n\n## Changed\n\n  • Your own pieces go in the `my-pieces/` folder, which git ignores, so copyrighted scores are never published. `pieces/` holds only the demo pieces.\n  • Licensed under the GNU GPL v3 or later: anyone may use and change the app, and shared changes must stay free.\n\n## Fixed\n\n  • The local server no longer crashes on a request containing a NUL byte, and blocks `.git` in any letter case.\n  • `Timing` — clicks are scheduled on the audio clock, key presses are compensated for audio and display delay, and loops keep an even beat.\n  • Stopping sound no longer lifts the sustain pedal on the piano.\n\nFull changelog: https://github.com/izored/piano-practice/compare/v0.1.0...v0.2.0",
+      "type": "launch",
+      "tags": [
+        "piano-practice"
+      ],
+      "project": "piano-practice",
+      "projectUrl": "https://github.com/izored/piano-practice",
+      "releaseUrl": "https://github.com/izored/piano-practice/releases/tag/v0.2.0"
+    },
+    {
       "id": "056",
       "date": "2026-11-26",
       "version": "v0.1.0",
