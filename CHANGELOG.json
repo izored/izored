@@ -1,6 +1,21 @@
 {
   "changelog": [
     {
+      "id": "056",
+      "date": "2026-11-26",
+      "version": "v0.1.0",
+      "emoji": "🚀",
+      "title": "Piano Practice v0.1.0",
+      "description": "## Added\n\n  • Web MIDI connection with a device picker, connection status and a troubleshooting help panel with a live MIDI monitor.\n  • Loads any MIDI file; hands come from tracks, channels or a pitch split, and can be reassigned per piece.\n  • `Wait mode` — waits until you play the right note or chord (any order, all keys held together); wrong keys are shown and never advance.\n  • 88-key on-screen keyboard with one colour per hand, and falling notes with bar lines.\n  • `Practice controls` — right hand, left hand or both; bar range with loop; tempo 30-100%; look-ahead; bigger keys; note names.",
+      "type": "launch",
+      "tags": [
+        "piano-practice"
+      ],
+      "project": "piano-practice",
+      "projectUrl": "https://github.com/izored/piano-practice",
+      "releaseUrl": "https://github.com/izored/piano-practice/releases/tag/v0.1.0"
+    },
+    {
       "id": "055",
       "date": "2026-11-24",
       "version": "v1.1.0",
