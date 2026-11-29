@@ -1,7 +1,7 @@
 // Framer Code Component — paste into Framer's "Code" component editor
 // Fetches CHANGELOG.json from raw GitHub and renders entries.
 // Made by Izored — https://dev.izo.red
-// v1.7.0
+// v1.7.1
 
 import { addPropertyControls, ControlType } from "framer"
 import { useEffect, useState } from "react"
@@ -16,6 +16,7 @@ const TYPE_CONFIG: Record<
     launch: { color: "#42C781", bg: "#4ADE8022", emoji: "🚀" },
     update: { color: "#60A5FA", bg: "#60A5FA22", emoji: "✨" },
     fix: { color: "#FB923C", bg: "#FB923C22", emoji: "🔧" },
+    docs: { color: "#2DB3A6", bg: "#2DB3A622", emoji: "📚" },
     experiment: { color: "#C084FC", bg: "#C084FC22", emoji: "🧪" },
     meta: { color: "#888888", bg: "#88888822", emoji: "📝" },
 }
@@ -496,7 +497,7 @@ addPropertyControls(ChangelogFeed, {
         type: ControlType.String,
         title: "Filter type",
         defaultValue: "",
-        placeholder: "launch / update / fix / meta",
+        placeholder: "launch / update / fix / docs / meta",
     },
     filterProject: {
         type: ControlType.String,
