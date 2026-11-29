@@ -43,6 +43,13 @@ on:
 permissions:
   contents: write
 
+# One write at a time. Several releases announced together (a backfill, or two
+# repos releasing in the same minute) would otherwise race on `git push` and
+# all but one would fail.
+concurrency:
+  group: changelog-json
+  cancel-in-progress: false
+
 jobs:
   add-release-entry:
     runs-on: ubuntu-latest
@@ -58,9 +65,10 @@ jobs:
             const fs = require('fs');
             const data = JSON.parse(fs.readFileSync('CHANGELOG.json', 'utf8'));
 
-            const lastId = data.changelog.length > 0
-              ? parseInt(data.changelog[0].id, 10)
-              : 0;
+            // Highest id, not the first entry's: entries are kept newest
+            // first by date, so the top one is not always the last written.
+            const lastId = data.changelog.reduce(
+              (m, e) => Math.max(m, parseInt(e.id, 10) || 0), 0);
 
             const TYPE_EMOJI = {
               launch: '🚀',
@@ -127,8 +135,16 @@ jobs:
               emoji       = TYPE_EMOJI.launch;
             }
 
+            // Same project and version already listed: this is a replay or a
+            // backfill. Update that entry in place and keep its id, so a
+            // replayed dispatch never doubles a release in the feed.
+            const existing = data.changelog.findIndex(
+              e => e.project === repoName && e.version === version);
+
             const newEntry = {
-              id: String(lastId + 1).padStart(3, '0'),
+              id: existing >= 0
+                ? data.changelog[existing].id
+                : String(lastId + 1).padStart(3, '0'),
               date,
               version,
               emoji,
@@ -141,7 +157,16 @@ jobs:
               releaseUrl,
             };
 
-            data.changelog.unshift(newEntry);
+            if (existing >= 0) data.changelog.splice(existing, 1);
+            // Newest first. Insert above the first entry that is older (by
+            // date, then id), so a late backfill lands at its release date
+            // instead of on top. Existing entries are never reordered.
+            const newer = (a, b) => (a.date || '').localeCompare(b.date || '')
+              || (parseInt(a.id, 10) || 0) - (parseInt(b.id, 10) || 0);
+            let at = data.changelog.findIndex(e => newer(newEntry, e) > 0);
+            if (at < 0) at = data.changelog.length;
+            data.changelog.splice(at, 0, newEntry);
+            core.info(`${existing >= 0 ? 'Updated' : 'Added'} ${repoName} ${version} as #${newEntry.id}`);
             fs.writeFileSync('CHANGELOG.json', JSON.stringify(data, null, 2) + '\n');
 
       - name: Commit
@@ -149,5 +174,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add CHANGELOG.json
-          git diff --cached --quiet || git commit -m "changelog: ${{ github.event.client_payload.repo || github.event.inputs.repo || github.ref_name }}"
-          git push
+          git diff --cached --quiet || git commit -m "changelog: ${{ github.event.client_payload.repo || github.event.inputs.repo || github.ref_name }} ${{ github.event.client_payload.version || github.event.inputs.version || '' }}"
+          git push || { git pull --rebase origin main && git push; }

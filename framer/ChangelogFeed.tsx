@@ -1,7 +1,7 @@
 // Framer Code Component — paste into Framer's "Code" component editor
 // Fetches CHANGELOG.json from raw GitHub and renders entries.
 // Made by Izored — https://dev.izo.red
-// v1.6.0
+// v1.7.0
 
 import { addPropertyControls, ControlType } from "framer"
 import { useEffect, useState } from "react"
@@ -50,6 +50,7 @@ type Props = {
     cardBackground: string
     gap: number
     font: string
+    previewRows: number
 }
 
 function renderInline(text: string, textColor: string) {
@@ -88,7 +89,7 @@ function renderDescription(raw: string, textColor: string, mutedColor: string) {
             headingCount++
             nodes.push(
                 <div
-                    key={i}
+                    key={`h${i}`}
                     style={{
                         fontSize: 12,
                         fontWeight: 800,
@@ -152,11 +153,61 @@ function renderDescription(raw: string, textColor: string, mutedColor: string) {
         }
     })
 
+    return nodes
+}
+
+// Long release notes collapse to the first rows, with a toggle for the rest.
+// Without it one big release (Game Hub v1.1.0 is 14k characters) fills the page.
+function Description({
+    raw,
+    textColor,
+    mutedColor,
+    limit,
+}: {
+    raw: string
+    textColor: string
+    mutedColor: string
+    limit: number
+}) {
+    const [open, setOpen] = useState(false)
+    const nodes = renderDescription(raw, textColor, mutedColor)
+    const long = limit > 0 && nodes.length > limit
+    // Never end the preview on a section heading with nothing under it.
+    let cut = limit
+    while (cut > 1 && String((nodes[cut - 1] as any)?.key).startsWith("h")) cut--
     return (
         <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
-            {nodes}
+            {long && !open ? nodes.slice(0, cut) : nodes}
+            {long && (
+                <button
+                    type="button"
+                    onClick={() => setOpen(!open)}
+                    aria-expanded={open}
+                    style={{
+                        alignSelf: "flex-start",
+                        marginTop: 6,
+                        background: "none",
+                        border: "none",
+                        padding: 0,
+                        cursor: "pointer",
+                        fontFamily: "inherit",
+                        fontSize: 12,
+                        fontWeight: 600,
+                        color: textColor,
+                    }}
+                >
+                    {open ? "Show less" : "Read the full notes"}
+                </button>
+            )}
         </div>
     )
+}
+
+// The app's own name, taken from the release title ("Game Hub v1.1.0 ..."),
+// so the label reads Game Hub rather than the repo slug gamehub.
+function appName(entry: Entry) {
+    const m = entry.title.match(/^(.+?)\s+v?\d+\.\d+/)
+    return m ? m[1] : entry.project
 }
 
 export default function ChangelogFeed({
@@ -173,15 +224,37 @@ export default function ChangelogFeed({
     cardBackground = "rgb(237,237,237)",
     gap = 20,
     font = "inherit",
+    previewRows = 8,
 }: Props) {
     const [entries, setEntries] = useState<Entry[]>([])
     const [error, setError] = useState(false)
+    const [loaded, setLoaded] = useState(false)
 
     useEffect(() => {
-        fetch(`${RAW_URL}?_=${Date.now()}`)
-            .then((r) => r.json())
-            .then((data) => setEntries(data.changelog ?? []))
-            .catch(() => setError(true))
+        let alive = true
+        let timer: ReturnType<typeof setTimeout> | undefined
+        const load = (attempt: number) =>
+            fetch(`${RAW_URL}?_=${Date.now()}`)
+                .then((r) => {
+                    if (!r.ok) throw new Error(String(r.status))
+                    return r.json()
+                })
+                .then((data) => {
+                    if (!alive) return
+                    setEntries(data.changelog ?? [])
+                    setLoaded(true)
+                })
+                .catch(() => {
+                    if (!alive) return
+                    // One retry: a single network blip should not blank the tab.
+                    if (attempt === 0) timer = setTimeout(() => load(1), 2000)
+                    else setError(true)
+                })
+        load(0)
+        return () => {
+            alive = false
+            if (timer) clearTimeout(timer)
+        }
     }, [])
 
     const filtered = entries
@@ -193,6 +266,14 @@ export default function ChangelogFeed({
         return (
             <div style={{ color: mutedColor, fontFamily: font, fontSize: 13 }}>
                 Failed to load changelog.
+            </div>
+        )
+    }
+
+    if (!loaded) {
+        return (
+            <div style={{ color: mutedColor, fontFamily: font, fontSize: 13 }}>
+                Loading the latest releases...
             </div>
         )
     }
@@ -313,7 +394,7 @@ export default function ChangelogFeed({
                                             fontWeight: 700,
                                         }}
                                     >
-                                        {entry.project}
+                                        {appName(entry)}
                                     </a>
                                 )}
                                 {showVersion && entry.version && (
@@ -396,11 +477,12 @@ export default function ChangelogFeed({
                             })()}
 
                             {/* Description */}
-                            {renderDescription(
-                                entry.description,
-                                textColor,
-                                mutedColor
-                            )}
+                            <Description
+                                raw={entry.description}
+                                textColor={textColor}
+                                mutedColor={mutedColor}
+                                limit={previewRows}
+                            />
                         </div>
                     </div>
                 )
@@ -482,5 +564,14 @@ addPropertyControls(ChangelogFeed, {
         type: ControlType.String,
         title: "Font family",
         defaultValue: "inherit",
+    },
+    previewRows: {
+        type: ControlType.Number,
+        title: "Preview rows",
+        description: "Rows of notes shown before Read the full notes. 0 shows everything.",
+        defaultValue: 8,
+        min: 0,
+        max: 60,
+        step: 1,
     },
 })
