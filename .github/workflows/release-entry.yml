@@ -64,6 +64,9 @@ jobs:
           script: |
             const fs = require('fs');
             const data = JSON.parse(fs.readFileSync('CHANGELOG.json', 'utf8'));
+            // Type and default emoji are decided by one shared rule set, not
+            // by the sender (every sender used to hardcode 'launch').
+            const { normalizeTypes } = require('./.github/scripts/changelog-types.js');
 
             // Highest id, not the first entry's: entries are kept newest
             // first by date, so the top one is not always the last written.
@@ -89,8 +92,9 @@ jobs:
               repoName    = p.repo;
               projectUrl  = p.projectUrl;
               releaseUrl  = p.releaseUrl;
-              type        = p.type || 'launch';
-              emoji       = p.emoji || TYPE_EMOJI[type] || '🚀';
+              // 'launch' from a sender means nothing: decided below.
+              type        = p.type && p.type !== 'launch' ? p.type : '';
+              emoji       = p.emoji && p.emoji !== TYPE_EMOJI.launch ? p.emoji : '';
 
             } else if (context.eventName === 'workflow_dispatch') {
               const i = context.payload.inputs;
@@ -113,8 +117,8 @@ jobs:
               date        = release.published_at.split('T')[0];
               projectUrl  = `https://github.com/${context.repo.owner}/${repoName}`;
               releaseUrl  = `https://github.com/${context.repo.owner}/${repoName}/releases/tag/${version}`;
-              type        = 'launch';
-              emoji       = TYPE_EMOJI.launch;
+              type        = '';
+              emoji       = '';
 
             } else {
               repoName = context.repo.repo;
@@ -131,8 +135,8 @@ jobs:
               date        = new Date().toISOString().split('T')[0];
               projectUrl  = `https://github.com/${context.repo.owner}/${repoName}`;
               releaseUrl  = `https://github.com/${context.repo.owner}/${repoName}/releases/tag/${version}`;
-              type        = 'launch';
-              emoji       = TYPE_EMOJI.launch;
+              type        = '';
+              emoji       = '';
             }
 
             // Same project and version already listed: this is a replay or a
@@ -166,7 +170,12 @@ jobs:
             let at = data.changelog.findIndex(e => newer(newEntry, e) > 0);
             if (at < 0) at = data.changelog.length;
             data.changelog.splice(at, 0, newEntry);
-            core.info(`${existing >= 0 ? 'Updated' : 'Added'} ${repoName} ${version} as #${newEntry.id}`);
+            // launch for the project's first entry only, fix / docs / update
+            // for the rest, from the notes' own section headings. Runs over
+            // the whole project, so a backfill older than the current first
+            // entry takes the launch over from it.
+            normalizeTypes(data.changelog, [repoName]);
+            core.info(`${existing >= 0 ? 'Updated' : 'Added'} ${repoName} ${version} as #${newEntry.id}, type ${newEntry.type}`);
             fs.writeFileSync('CHANGELOG.json', JSON.stringify(data, null, 2) + '\n');
 
       - name: Commit
