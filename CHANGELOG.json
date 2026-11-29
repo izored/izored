@@ -1,6 +1,21 @@
 {
   "changelog": [
     {
+      "id": "059",
+      "date": "2026-11-27",
+      "version": "v0.4.0",
+      "emoji": "🚀",
+      "title": "Piano Practice v0.4.0",
+      "description": "## Added\n\n  • `Sustain pedal` — Each piece has a pedal choice next to Sound: as written (the pedal in the MIDI file), suggested (the default when the file has no pedal), or none.\n  • Listen and Other hand plays now press the pedal, on the piano or the speakers, so the music sounds legato the way a pianist plays it.\n  • The sheet shows the pedal under the left hand: Ped. and a line, with a notch where it changes. A suggested pedal is drawn in grey.\n  • The falling notes get a pedal lane: pedal blocks come down like notes, and a Pedal key next to the keyboard shows when the pedal is wanted and when your foot presses it.\n  • `Suggested pedal` — for pieces without one: it changes where the left-hand harmony changes, holds over tied chords and broken chords, and lifts when the left hand rests.\n  • Sostenuto and soft pedals in a file are played too, and Bars .mid exports keep the pedal.\n  • Link option `pedal=file|auto|off`.\n\nFull changelog: https://github.com/izored/piano-practice/compare/v0.3.0...v0.4.0",
+      "type": "launch",
+      "tags": [
+        "piano-practice"
+      ],
+      "project": "piano-practice",
+      "projectUrl": "https://github.com/izored/piano-practice",
+      "releaseUrl": "https://github.com/izored/piano-practice/releases/tag/v0.4.0"
+    },
+    {
       "id": "058",
       "date": "2026-11-26",
       "version": "v0.3.0",
