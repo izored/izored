@@ -1,6 +1,21 @@
 {
   "changelog": [
     {
+      "id": "065",
+      "date": "2026-12-03",
+      "version": "v0.6.1",
+      "emoji": "✨",
+      "title": "Piano Practice v0.6.1",
+      "description": "## Fixed\n\n  • `Repeat until I choose others` — repeats a Listen too. A Listen you start (Listen first, `H`, or play in Learn) plays again and again until you stop it (`Esc`, `H` or Stop listening): hear a piece for as long as you like before you play it. It played once before.\n\n## Changed\n\n  • Play in Learn, with Repeat on, goes round the bars you chose, from the bar you are in.\n  • Choose other bars while a Listen repeats and it carries on with those. Turn Repeat off and this round is the last.\n  • Hear it first still plays once, then it is your turn. To play the bars once in time, use Play in time.\n\nFull changelog: https://github.com/izored/piano-practice/compare/v0.6.0...v0.6.1",
+      "type": "update",
+      "tags": [
+        "piano-practice"
+      ],
+      "project": "piano-practice",
+      "projectUrl": "https://github.com/izored/piano-practice",
+      "releaseUrl": "https://github.com/izored/piano-practice/releases/tag/v0.6.1"
+    },
+    {
       "id": "064",
       "date": "2026-12-03",
       "version": "v0.6.0",
