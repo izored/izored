@@ -1,6 +1,21 @@
 {
   "changelog": [
     {
+      "id": "064",
+      "date": "2026-12-03",
+      "version": "v0.6.0",
+      "emoji": "✨",
+      "title": "Piano Practice v0.6.0",
+      "description": "## Added\n\n  • `BPM and a metronome next to the speed` — In the dock: the click on or off (`M`), with a light that blinks on every beat (blue on beat 1), and the BPM, beats a minute.\n  • `Tempo` — opened from the BPM: type a BPM or step it with − and +, tap the beat to set it, Click on every beat, and the notes in between too for softer clicks on the eighths. It says what a beat is in your piece.\n  • The click plays while you listen too, not only in Play in time.\n\n## Changed\n\n  • `The speed goes up to 300%` — (it stopped at 100%). Some files are slower than the music: a MIDI with no tempo plays at 60.\n  • The speed multiplies every tempo of the file, so a piece that slows down or speeds up still does, and the click follows it. When the tempo changes inside the bars you chose, Tempo shows from what to what.\n  • The BPM is the middle tempo of the bars you chose, and it counts the beat musicians count: a dotted quarter in 6/8, 9/8 and 12/8 (2 clicks in a 6/8 bar, it was 6), a half note in 2/2.\n  • `[` and `]` step the speed to the next multiple of 5. After a round, Try faster stops at 100%, and goes past it only if you did.\n\nFull changelog: https://github.com/izored/piano-practice/compare/v0.5.2...v0.6.0",
+      "type": "update",
+      "tags": [
+        "piano-practice"
+      ],
+      "project": "piano-practice",
+      "projectUrl": "https://github.com/izored/piano-practice",
+      "releaseUrl": "https://github.com/izored/piano-practice/releases/tag/v0.6.0"
+    },
+    {
       "id": "063",
       "date": "2026-11-29",
       "version": "v1.2.0",
