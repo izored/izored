@@ -1,6 +1,21 @@
 {
   "changelog": [
     {
+      "id": "068",
+      "date": "2026-12-08",
+      "version": "v0.2.1",
+      "emoji": "✨",
+      "title": "AppLauncher 0.2.1",
+      "description": "## Added\n\n  • `Frameless window` — Settings, General, Install turns AppLauncher into an installed app with no Windows title bar: the page draws its own, you drag the window by its top edge, and the minimise, maximise and close buttons take the page's colours.\n  • `Title bar in brand` — In a normal window the title bar takes the colour at the top of the page, the billboard when it shows, in light and dark mode.\n\n## Fixed\n\n  • 1️⃣ One logo. The page's own logo only shows when the page draws the title bar, so the window never shows two.\n  • `Scrollbar` — is thin and follows the theme instead of the default grey one.",
+      "type": "update",
+      "tags": [
+        "AppLauncher"
+      ],
+      "project": "AppLauncher",
+      "projectUrl": "https://github.com/izored/AppLauncher",
+      "releaseUrl": "https://github.com/izored/AppLauncher/releases/tag/v0.2.1"
+    },
+    {
       "id": "067",
       "date": "2026-12-08",
       "version": "v0.2.0",
