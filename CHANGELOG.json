@@ -1,6 +1,21 @@
 {
   "changelog": [
     {
+      "id": "067",
+      "date": "2026-12-08",
+      "version": "v0.2.0",
+      "emoji": "🚀",
+      "title": "AppLauncher 0.2.0",
+      "description": "## Added\n\n  • `Bento grid launcher` — Tiles in 1x1, 2x1 and 2x2, packed densely, on a light page with a big greeting that changes every launch.\n  • `Drag to reorder` — with mouse, pen or touch. The other tiles slide out of the way and the order is saved at once. Resize from the tile's menu or in Edit mode.\n  • `Sections` — you create, rename, reorder and delete, with filter chips at the top.\n  • `GitHub section` — that lists a user's repos as tiles, through the GitHub CLI when signed in (private repos included) or the public API.\n  • `Launching` — links, scripts (`.bat`, `.cmd`, `.ps1`, `.vbs`, `.lnk`, `.exe`), script then link once it answers, and Docker containers started with `docker start` only.\n  • `Status dots` — for every tile with an address, and stopped containers in amber.\n  • `Hover thumbnails` — that fade in and slowly zoom, with the title on frosted glass. Captured with headless Chrome or Edge, or dropped onto a tile.\n  • `Search` — with `/` or `Ctrl+K`, `Enter` opens the first match.\n  • `Data kept apart from the program` — (`%LOCALAPPDATA%\\AppLauncher`, `data-path.txt` or `APPLAUNCHER_DATA`), daily backups, and a pre-commit privacy check.\n  • `One app window` — Desktop, Start menu and Startup shortcuts.\n  • `Six tile sizes` — 1x1, 2x1, 1x2, 2x2, 3x2 and a 4x2 banner.\n  • `Right-click menu` — with Resize, Customize and More submenus, size previews and a colour picker.\n  • `Per-tile colour, image at rest and hover background` — Text switches between white and black to stay readable on the colour.\n  • `Billboard` — an image behind the greeting that fades into the page. Random, follows hover, or your own picture.\n  • `Light and dark mode` — that follow Windows, or a fixed choice.\n  • `Settings drawer` — with live Look, Billboard, Greetings and General tabs, open at logon, recapture all thumbnails.\n  • `Credits` — in Settings, read from `www/brand/about.json`.\n  • `Loupe search` — that opens smoothly on hover.\n  • `README screenshots` — made from demo tiles.\n  • `Its own taskbar identity` — The app window and the shortcuts share one AppUserModel ID, so pinning AppLauncher pins AppLauncher, not Chrome, with its own icon.\n  • `In-app popups everywhere` — confirm and prompt boxes, right-click menus on the page and in text fields, dropdown lists, a colour picker, tooltips and form messages all use AppLauncher's own look instead of the browser's.\n\n## Fixed\n\n  • `Sharp icon` — The .ico now carries 11 sizes from 16 to 256 px, and the page offers a 256 px icon, so Windows never scales a small one up.",
+      "type": "launch",
+      "tags": [
+        "AppLauncher"
+      ],
+      "project": "AppLauncher",
+      "projectUrl": "https://github.com/izored/AppLauncher",
+      "releaseUrl": "https://github.com/izored/AppLauncher/releases/tag/v0.2.0"
+    },
+    {
       "id": "066",
       "date": "2026-12-04",
       "version": "v3.24.0",
