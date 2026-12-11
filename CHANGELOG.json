@@ -1,6 +1,21 @@
 {
   "changelog": [
     {
+      "id": "073",
+      "date": "2026-12-11",
+      "version": "v0.2.4",
+      "emoji": "✨",
+      "title": "AppLauncher 0.2.4",
+      "description": "## Added\n\n  • `Save button in Settings` — Changes still preview as you make them, but they are only kept when you press Save. Discard puts everything back, and closing with unsaved changes asks whether to save. Greetings save with the same button.\n\n## Fixed\n\n  • `Settings under the title bar` — In the installed app the Settings panel now opens below the window buttons instead of sliding underneath them.",
+      "type": "update",
+      "tags": [
+        "AppLauncher"
+      ],
+      "project": "AppLauncher",
+      "projectUrl": "https://github.com/izored/AppLauncher",
+      "releaseUrl": "https://github.com/izored/AppLauncher/releases/tag/v0.2.4"
+    },
+    {
       "id": "072",
       "date": "2026-12-11",
       "version": "v0.2.3",
