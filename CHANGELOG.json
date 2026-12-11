@@ -1,6 +1,21 @@
 {
   "changelog": [
     {
+      "id": "071",
+      "date": "2026-12-11",
+      "version": "v0.2.2",
+      "emoji": "✨",
+      "title": "AppLauncher 0.2.2",
+      "description": "## Changed\n\n  • `Bigger tile icons` — The icon in the corner of every tile is 50% larger (45px instead of 30px, with the app logo inside growing to match), so apps are easier to spot at a glance. Tags move over to sit beside it.",
+      "type": "update",
+      "tags": [
+        "AppLauncher"
+      ],
+      "project": "AppLauncher",
+      "projectUrl": "https://github.com/izored/AppLauncher",
+      "releaseUrl": "https://github.com/izored/AppLauncher/releases/tag/v0.2.2"
+    },
+    {
       "id": "070",
       "date": "2026-12-09",
       "version": "v3.24.1",
