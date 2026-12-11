@@ -1,6 +1,21 @@
 {
   "changelog": [
     {
+      "id": "072",
+      "date": "2026-12-11",
+      "version": "v0.2.3",
+      "emoji": "✨",
+      "title": "AppLauncher 0.2.3",
+      "description": "## Added\n\n  • `Icon size slider` — Settings, Look has a new Icon size slider (24 to 72 px, 45 px by default) that resizes the icon in every tile as you drag. The logo inside and the tag beside it follow along.\n  • `Releases from a tag` — Pushing a version tag now publishes the GitHub release from this changelog and announces it on the website changelog.",
+      "type": "update",
+      "tags": [
+        "AppLauncher"
+      ],
+      "project": "AppLauncher",
+      "projectUrl": "https://github.com/izored/AppLauncher",
+      "releaseUrl": "https://github.com/izored/AppLauncher/releases/tag/v0.2.3"
+    },
+    {
       "id": "071",
       "date": "2026-12-11",
       "version": "v0.2.2",
