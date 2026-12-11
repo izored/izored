@@ -1,6 +1,21 @@
 {
   "changelog": [
     {
+      "id": "074",
+      "date": "2026-12-11",
+      "version": "v0.2.5",
+      "emoji": "✨",
+      "title": "AppLauncher 0.2.5",
+      "description": "## Added\n\n  • `Tile layouts, Start11 style` — Right-click a tile, Customize, Layout: keep the icon in the corner, centre a big icon with the name below, or show the icon only. Centred icons drop the chip so the app's own logo sits straight on the tile colour or image.\n  • `Rename tile` — Give any tile its own text from Customize. The app keeps its real name, and \"Use the app's name\" puts it back.",
+      "type": "update",
+      "tags": [
+        "AppLauncher"
+      ],
+      "project": "AppLauncher",
+      "projectUrl": "https://github.com/izored/AppLauncher",
+      "releaseUrl": "https://github.com/izored/AppLauncher/releases/tag/v0.2.5"
+    },
+    {
       "id": "073",
       "date": "2026-12-11",
       "version": "v0.2.4",
